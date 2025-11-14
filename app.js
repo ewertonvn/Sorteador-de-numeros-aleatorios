@@ -25,8 +25,15 @@ function sortear() {
         return;
     }
 
-    while (quantidadeDeNumeros > 0) {
-       numerosSorteados.push(parseInt(Math.random() * fimIntervalo + 1));
+     while (quantidadeDeNumeros > 0) {
+       let numeroaleatorio = (parseInt(Math.random() * fimIntervalo + 1));
+        if (numeroaleatorio < inicioIntervalo) {
+            continue;
+         }
+        if (numerosSorteados.includes(numeroaleatorio)) {
+                continue;
+            }
+       numerosSorteados.push(numeroaleatorio);
          quantidadeDeNumeros--;
     }
     btnReiniciar.classList.replace ("container__botao-desabilitado", "container__botao");
@@ -42,6 +49,7 @@ function reiniciar () {
     containerFimIntervalo.value = "";
     textoResultado.innerHTML = `<label class="texto__paragrafo"> </label>`;
 }
+
 
 
 
